@@ -1,0 +1,103 @@
+{
+  "abs_spearman_with_time": {
+    "frame.len": 0.03886826800941494,
+    "frame.time_delta": 0.028473599155477657,
+    "frame.time_delta_displayed": 0.028473599155477657,
+    "radiotap.datarate": 0.24442350999901924,
+    "radiotap.dbm_antsignal": 0.04691778975783979,
+    "radiotap.timestamp.ts": 0.8969372756181426,
+    "wlan.duration": 0.06628339171414548,
+    "wlan.fc.subtype": 0.07706614007617266,
+    "wlan_radio.duration": 0.10202866362752887,
+    "wlan_radio.data_rate": 0.13865163812665965,
+    "wlan_radio.end_tsf": 0.9999999997746677,
+    "wlan_radio.signal_dbm": 0.050033746430906745,
+    "wlan_radio.start_tsf": 0.9999999997735097,
+    "wlan_radio.phy": 0.051555472956867424,
+    "wlan_radio.timestamp": 0.9999999997746677,
+    "frame.number": 1.0,
+    "frame.time_relative": 0.9999999999763263
+  },
+  "chrono": {
+    "15feat": {
+      "n_feat": 15,
+      "macro_f1": 0.8028354424867677,
+      "per_class_f1": {
+        "Flooding": 0.9875266020335777,
+        "Impersonation": 0.40530813113630243,
+        "Normal": 0.994307748520963,
+        "State": 0.8241992882562278
+      }
+    },
+    "15feat_minus_TSF": {
+      "n_feat": 11,
+      "macro_f1": 0.8929402958284571,
+      "per_class_f1": {
+        "Flooding": 0.9940787080817632,
+        "Impersonation": 0.7861488743252271,
+        "Normal": 0.9971732157624092,
+        "State": 0.7943603851444292
+      }
+    },
+    "REALISE_top10": {
+      "n_feat": 10,
+      "macro_f1": 0.7531337853415905,
+      "per_class_f1": {
+        "Flooding": 0.7855636112243631,
+        "Impersonation": 0.4108110796160923,
+        "Normal": 0.9919611622696785,
+        "State": 0.8241992882562278
+      }
+    },
+    "SHAP_top10": {
+      "n_feat": 10,
+      "macro_f1": 0.8041541652839455,
+      "per_class_f1": {
+        "Flooding": 0.9928404463327501,
+        "Impersonation": 0.4051909892262488,
+        "Normal": 0.9943859373205551,
+        "State": 0.8241992882562278
+      }
+    },
+    "RFE_top10": {
+      "n_feat": 10,
+      "macro_f1": 0.8234390525818003,
+      "per_class_f1": {
+        "Flooding": 0.9986407284526229,
+        "Impersonation": 0.4760531273987579,
+        "Normal": 0.9948630662195928,
+        "State": 0.8241992882562278
+      }
+    },
+    "REALISE_top10_minus_TSF": {
+      "n_feat": 9,
+      "macro_f1": 0.8928654575306789,
+      "per_class_f1": {
+        "Flooding": 0.9944005701237693,
+        "Impersonation": 0.7855326057544872,
+        "Normal": 0.9971682691000294,
+        "State": 0.7943603851444292
+      }
+    },
+    "SHAP_top10_minus_TSF": {
+      "n_feat": 7,
+      "macro_f1": 0.8920269935448373,
+      "per_class_f1": {
+        "Flooding": 0.992107477584656,
+        "Impersonation": 0.7845228230716575,
+        "Normal": 0.9971172883786062,
+        "State": 0.7943603851444292
+      }
+    },
+    "RFE_top10_minus_TSF": {
+      "n_feat": 6,
+      "macro_f1": 0.8150735132142726,
+      "per_class_f1": {
+        "Flooding": 0.8247207888170167,
+        "Impersonation": 0.6398160649119758,
+        "Normal": 0.9905986072842492,
+        "State": 0.8051585918438481
+      }
+    }
+  }
+}

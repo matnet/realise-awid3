@@ -1,0 +1,39 @@
+{
+  "experiment": "E6",
+  "full_feature": {
+    "n_features": 15,
+    "macro_f1": 0.9938115432765176,
+    "model_size_mb": 0.036,
+    "train_time_s": 64.7,
+    "cost_low": 5,
+    "cost_med": 6,
+    "cost_high": 4
+  },
+  "realise_k10": {
+    "n_features": 10,
+    "macro_f1": 0.9931917878447452,
+    "features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ],
+    "cost_low": 5,
+    "cost_med": 4,
+    "cost_high": 1,
+    "amortised_lat_us": 0.03546
+  },
+  "rfe_k10": {
+    "n_features": 10,
+    "macro_f1": 0.9950662884240811,
+    "cost_low": 2,
+    "cost_med": 4,
+    "cost_high": 4
+  }
+}

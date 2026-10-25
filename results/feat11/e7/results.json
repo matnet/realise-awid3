@@ -1,0 +1,74 @@
+{
+  "Balanced": {
+    "alpha": 0.4,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "delta": 0.1,
+    "macro_f1": 0.9748952262113784,
+    "accuracy": 0.9979850471631573,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "Stability-Heavy": {
+    "alpha": 0.3,
+    "beta": 0.45,
+    "gamma": 0.15,
+    "delta": 0.1,
+    "macro_f1": 0.9748893214066785,
+    "accuracy": 0.9979846021647393,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "frame.len",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "Practical-Heavy": {
+    "alpha": 0.3,
+    "beta": 0.25,
+    "gamma": 0.2,
+    "delta": 0.25,
+    "macro_f1": 0.971961656438654,
+    "accuracy": 0.9977211631012651,
+    "jaccard_vs_balanced": 0.75,
+    "top10_features": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan_radio.data_rate",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ]
+  },
+  "Explainability-Heavy": {
+    "alpha": 0.35,
+    "beta": 0.25,
+    "gamma": 0.3,
+    "delta": 0.1,
+    "macro_f1": 0.971961656438654,
+    "accuracy": 0.9977211631012651,
+    "jaccard_vs_balanced": 0.75,
+    "top10_features": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan_radio.data_rate",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ]
+  }
+}

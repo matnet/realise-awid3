@@ -1,0 +1,401 @@
+{
+  "experiment": "E10",
+  "realise_jaccard_mean": 0.8121212121212121,
+  "realise_jaccard_std": 0.14553869619658893,
+  "random_jaccard_mean": 0.8240209790209789,
+  "random_jaccard_std": 0.045734784419675135,
+  "random_jaccard_range": [
+    0.734965034965035,
+    0.890909090909091
+  ],
+  "seeds_matching": 13,
+  "seeds_total": 20,
+  "match_fraction": 0.65,
+  "realise_domain_mean": 0.7300000000000001,
+  "realise_high_cost_count": 1,
+  "random_domain_mean": 0.6150000000000001,
+  "random_high_cost_mean": 2.9,
+  "per_seed_results": [
+    {
+      "seed": 0,
+      "jaccard_mean": 0.7606060606060606,
+      "jaccard_std": 0.11288754400766475,
+      "domain_mean": 0.6100000000000001,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.phy",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.data_rate",
+        "frame.time_delta",
+        "wlan_radio.end_tsf",
+        "wlan_radio.start_tsf"
+      ]
+    },
+    {
+      "seed": 1,
+      "jaccard_mean": 0.8545454545454547,
+      "jaccard_std": 0.0766612766101425,
+      "domain_mean": 0.6100000000000001,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "wlan_radio.data_rate",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.phy",
+        "wlan_radio.signal_dbm",
+        "wlan.fc.subtype",
+        "wlan_radio.start_tsf",
+        "frame.time_delta",
+        "wlan_radio.end_tsf"
+      ]
+    },
+    {
+      "seed": 2,
+      "jaccard_mean": 0.8121212121212121,
+      "jaccard_std": 0.14553869619658893,
+      "domain_mean": 0.605,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.phy",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.start_tsf",
+        "wlan_radio.data_rate",
+        "wlan.duration",
+        "wlan_radio.end_tsf"
+      ]
+    },
+    {
+      "seed": 3,
+      "jaccard_mean": 0.8727272727272728,
+      "jaccard_std": 0.08782652573448142,
+      "domain_mean": 0.615,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.start_tsf",
+        "frame.time_delta",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.phy",
+        "wlan_radio.data_rate",
+        "wlan_radio.timestamp"
+      ]
+    },
+    {
+      "seed": 4,
+      "jaccard_mean": 0.8727272727272728,
+      "jaccard_std": 0.08782652573448142,
+      "domain_mean": 0.615,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.start_tsf",
+        "wlan_radio.phy",
+        "wlan_radio.end_tsf",
+        "wlan.duration",
+        "frame.time_delta_displayed",
+        "wlan_radio.data_rate",
+        "frame.time_delta"
+      ]
+    },
+    {
+      "seed": 5,
+      "jaccard_mean": 0.890909090909091,
+      "jaccard_std": 0.09389050536260402,
+      "domain_mean": 0.62,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.timestamp",
+        "wlan.fc.subtype",
+        "wlan.duration",
+        "wlan_radio.signal_dbm",
+        "frame.time_delta",
+        "wlan_radio.start_tsf",
+        "wlan_radio.data_rate"
+      ]
+    },
+    {
+      "seed": 6,
+      "jaccard_mean": 0.806060606060606,
+      "jaccard_std": 0.09279744709378468,
+      "domain_mean": 0.595,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.phy",
+        "frame.time_delta_displayed",
+        "wlan.duration",
+        "wlan_radio.data_rate",
+        "wlan_radio.timestamp",
+        "wlan_radio.start_tsf"
+      ]
+    },
+    {
+      "seed": 7,
+      "jaccard_mean": 0.7757575757575758,
+      "jaccard_std": 0.1089786178526156,
+      "domain_mean": 0.615,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "radiotap.dbm_antsignal",
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.end_tsf",
+        "frame.time_delta",
+        "wlan_radio.start_tsf",
+        "wlan_radio.data_rate",
+        "wlan.fc.subtype",
+        "wlan.duration"
+      ]
+    },
+    {
+      "seed": 8,
+      "jaccard_mean": 0.8121212121212121,
+      "jaccard_std": 0.14553869619658893,
+      "domain_mean": 0.6100000000000001,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.phy",
+        "frame.time_delta",
+        "wlan_radio.start_tsf",
+        "wlan_radio.data_rate",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.end_tsf"
+      ]
+    },
+    {
+      "seed": 9,
+      "jaccard_mean": 0.7606060606060607,
+      "jaccard_std": 0.11288754400766475,
+      "domain_mean": 0.6100000000000001,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "wlan_radio.start_tsf",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm",
+        "wlan.duration",
+        "wlan_radio.phy",
+        "wlan_radio.data_rate",
+        "wlan_radio.timestamp",
+        "wlan.fc.subtype"
+      ]
+    },
+    {
+      "seed": 10,
+      "jaccard_mean": 0.734965034965035,
+      "jaccard_std": 0.1449769768464173,
+      "domain_mean": 0.61,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.phy",
+        "wlan_radio.end_tsf",
+        "wlan_radio.timestamp",
+        "wlan_radio.data_rate",
+        "frame.time_delta_displayed"
+      ]
+    },
+    {
+      "seed": 11,
+      "jaccard_mean": 0.890909090909091,
+      "jaccard_std": 0.09389050536260402,
+      "domain_mean": 0.5999999999999999,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "wlan_radio.data_rate",
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.phy",
+        "wlan.fc.subtype",
+        "wlan_radio.start_tsf",
+        "wlan_radio.end_tsf",
+        "wlan_radio.duration",
+        "frame.time_delta_displayed"
+      ]
+    },
+    {
+      "seed": 12,
+      "jaccard_mean": 0.8212121212121213,
+      "jaccard_std": 0.07882671925303705,
+      "domain_mean": 0.63,
+      "high_cost_count": 2,
+      "consensus_features": [
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.phy",
+        "wlan_radio.start_tsf",
+        "wlan_radio.duration",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.data_rate",
+        "frame.time_delta"
+      ]
+    },
+    {
+      "seed": 13,
+      "jaccard_mean": 0.8545454545454547,
+      "jaccard_std": 0.0766612766101425,
+      "domain_mean": 0.675,
+      "high_cost_count": 2,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.data_rate",
+        "radiotap.timestamp.ts",
+        "wlan.fc.subtype",
+        "wlan_radio.phy",
+        "wlan.duration",
+        "frame.time_delta_displayed",
+        "radiotap.datarate",
+        "wlan_radio.timestamp"
+      ]
+    },
+    {
+      "seed": 14,
+      "jaccard_mean": 0.8121212121212121,
+      "jaccard_std": 0.14553869619658893,
+      "domain_mean": 0.575,
+      "high_cost_count": 4,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.end_tsf",
+        "wlan.duration",
+        "frame.time_delta_displayed",
+        "wlan_radio.start_tsf",
+        "wlan_radio.timestamp",
+        "wlan_radio.data_rate"
+      ]
+    },
+    {
+      "seed": 15,
+      "jaccard_mean": 0.806060606060606,
+      "jaccard_std": 0.09279744709378468,
+      "domain_mean": 0.5349999999999999,
+      "high_cost_count": 4,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.phy",
+        "wlan_radio.start_tsf",
+        "wlan_radio.end_tsf",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.data_rate",
+        "wlan_radio.timestamp",
+        "wlan.duration"
+      ]
+    },
+    {
+      "seed": 16,
+      "jaccard_mean": 0.8242424242424242,
+      "jaccard_std": 0.11138625254214321,
+      "domain_mean": 0.625,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "frame.len",
+        "wlan_radio.data_rate",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.start_tsf",
+        "wlan_radio.end_tsf",
+        "wlan.duration",
+        "frame.time_delta_displayed",
+        "wlan_radio.phy",
+        "wlan.fc.subtype"
+      ]
+    },
+    {
+      "seed": 17,
+      "jaccard_mean": 0.8212121212121213,
+      "jaccard_std": 0.07882671925303705,
+      "domain_mean": 0.63,
+      "high_cost_count": 3,
+      "consensus_features": [
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.start_tsf",
+        "wlan.fc.subtype",
+        "wlan_radio.end_tsf",
+        "wlan_radio.phy",
+        "wlan.duration",
+        "wlan_radio.data_rate",
+        "frame.time_delta"
+      ]
+    },
+    {
+      "seed": 18,
+      "jaccard_mean": 0.890909090909091,
+      "jaccard_std": 0.09389050536260402,
+      "domain_mean": 0.665,
+      "high_cost_count": 2,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm",
+        "wlan.duration",
+        "wlan_radio.start_tsf",
+        "frame.time_delta_displayed",
+        "wlan_radio.phy",
+        "wlan_radio.data_rate"
+      ]
+    },
+    {
+      "seed": 19,
+      "jaccard_mean": 0.806060606060606,
+      "jaccard_std": 0.09279744709378468,
+      "domain_mean": 0.6499999999999999,
+      "high_cost_count": 2,
+      "consensus_features": [
+        "frame.len",
+        "radiotap.timestamp.ts",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "frame.time_delta",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.duration",
+        "wlan_radio.start_tsf",
+        "wlan_radio.data_rate",
+        "wlan.duration"
+      ]
+    }
+  ],
+  "interpretation": "Random constants DO match REALISE's stability (65.0% of seeds). Random vectors produce subsets with -0.11 lower mean domain score and +1.9 more high-cost features. Random constants partially replicate the stability gain, but at the cost of domain coherence."
+}

@@ -1,0 +1,86 @@
+{
+  "Balanced": {
+    "alpha": 0.4,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "delta": 0.1,
+    "macro_f1": 0.9931917878447452,
+    "accuracy": 0.9997841757672552,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "Stability-Heavy": {
+    "alpha": 0.3,
+    "beta": 0.45,
+    "gamma": 0.15,
+    "delta": 0.1,
+    "macro_f1": 0.9931681278368796,
+    "accuracy": 0.9997823957735831,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan.fc.subtype",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "wlan_radio.data_rate",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "Practical-Heavy": {
+    "alpha": 0.3,
+    "beta": 0.25,
+    "gamma": 0.2,
+    "delta": 0.25,
+    "macro_f1": 0.9931741400041754,
+    "accuracy": 0.9997828407720011,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "frame.len",
+      "wlan.fc.subtype",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "frame.time_delta",
+      "radiotap.timestamp.ts",
+      "frame.time_delta_displayed",
+      "wlan_radio.data_rate",
+      "wlan_radio.phy",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "Explainability-Heavy": {
+    "alpha": 0.35,
+    "beta": 0.25,
+    "gamma": 0.3,
+    "delta": 0.1,
+    "macro_f1": 0.9931681278368796,
+    "accuracy": 0.9997823957735831,
+    "jaccard_vs_balanced": 1.0,
+    "top10_features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan.fc.subtype",
+      "radiotap.timestamp.ts",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "wlan_radio.data_rate",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ]
+  }
+}

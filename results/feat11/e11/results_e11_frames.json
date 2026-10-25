@@ -1,0 +1,197 @@
+{
+  "design": "REALISE \u2014 E11'-B : Frame-level observability of a managed-mode client (simulation on AWID3)\n\nE11' constrained FEATURES; this constrains FRAMES. For each attack recording:\n  * Victim client C = the non-AP station that receives the most attack frames\n    (most frequent unicast wlan.ra among attack frames, excluding addresses seen as a\n    beacon transmitter). Top-3 candidates are reported for transparency.\n  * View V1 \"MAC-filter\": frames a managed-mode NIC accepts = wlan.ra == C, or wlan.ra\n    group-addressed (I/G bit set, incl. broadcast). Frames with no RA use wlan.da.\n  * View V2 \"userspace-mgmt\": V1 restricted to management frames (wlan.fc.type == 0);\n    in managed mode only management frames reach userspace with an 802.11 header\n    (data frames are delivered decapsulated).\n  * Inter-arrival features are RECOMPUTED over the observed stream (frame.time_epoch diffs),\n    because a client cannot see the frames it does not receive.\nMetrics:\n  (a) coverage of attack / normal frames per class under V1, V2;\n  (b) chronological detection (cut at 70th pct of OBSERVED attack frames per recording) with\n      P-managed (7) and P-monitor (11) features, trained and tested on the observed view;\n      reference = all frames (monitor view) with the same features.\nOutput: experiments/feat11/e11/results_e11_frames.json",
+  "recordings": {
+    "1.Deauth": {
+      "victim": "94:e9:79:82:c5:77",
+      "victim_candidates": {
+        "94:e9:79:82:c5:77": 1555,
+        "b4:ce:40:c8:33:81": 1497,
+        "88:66:a5:55:a2:d4": 1358
+      },
+      "n_beacon_transmitters": 1,
+      "n_frames": 1626469,
+      "n_attack": 38942,
+      "V1": {
+        "frames": 253367,
+        "frame_coverage": 0.15577733113880438,
+        "attack_frames": 7639,
+        "attack_coverage": 0.19616352524266858,
+        "normal_coverage": 0.1547866587465914
+      },
+      "V2": {
+        "frames": 14330,
+        "frame_coverage": 0.008810496849309762,
+        "attack_frames": 7639,
+        "attack_coverage": 0.19616352524266858,
+        "normal_coverage": 0.004214731465984516
+      }
+    },
+    "12.Evil_Twin": {
+      "victim": "a4:08:ea:2a:9a:01",
+      "victim_candidates": {
+        "a4:08:ea:2a:9a:01": 39234,
+        "5a:d5:e5:2e:bb:f2": 38984,
+        "00:c0:ca:a8:29:56": 141
+      },
+      "n_beacon_transmitters": 2,
+      "n_frames": 3778681,
+      "n_attack": 104827,
+      "V1": {
+        "frames": 74406,
+        "frame_coverage": 0.019690997996390805,
+        "attack_frames": 42838,
+        "attack_coverage": 0.40865425892184265,
+        "normal_coverage": 0.008592611464690758
+      },
+      "V2": {
+        "frames": 13381,
+        "frame_coverage": 0.0035411827566285696,
+        "attack_frames": 3577,
+        "attack_coverage": 0.03412288818720368,
+        "normal_coverage": 0.0026685872655799604
+      }
+    },
+    "2.Disas": {
+      "victim": "24:f5:a2:ea:86:c3",
+      "victim_candidates": {
+        "24:f5:a2:ea:86:c3": 38110,
+        "94:e9:79:82:c5:77": 2499,
+        "00:c0:ca:a8:29:56": 2494
+      },
+      "n_beacon_transmitters": 1,
+      "n_frames": 2013716,
+      "n_attack": 75131,
+      "V1": {
+        "frames": 165953,
+        "frame_coverage": 0.08241132314586565,
+        "attack_frames": 40909,
+        "attack_coverage": 0.5445022693695013,
+        "normal_coverage": 0.06450271718805212
+      },
+      "V2": {
+        "frames": 48789,
+        "frame_coverage": 0.02422834203035582,
+        "attack_frames": 40909,
+        "attack_coverage": 0.5445022693695013,
+        "normal_coverage": 0.004064820474727701
+      }
+    },
+    "3.(Re)Assoc": {
+      "victim": null,
+      "victim_candidates": {},
+      "n_beacon_transmitters": 2,
+      "n_frames": 1843932,
+      "n_attack": 5502,
+      "V1": {
+        "frames": 10297,
+        "frame_coverage": 0.005584262326376461,
+        "attack_frames": 493,
+        "attack_coverage": 0.0896037804434751,
+        "normal_coverage": 0.005332811148643136
+      },
+      "V2": {
+        "frames": 6576,
+        "frame_coverage": 0.003566292032461067,
+        "attack_frames": 493,
+        "attack_coverage": 0.0896037804434751,
+        "normal_coverage": 0.003308801531741758
+      }
+    },
+    "4.Rogue_AP": {
+      "victim": null,
+      "victim_candidates": {},
+      "n_beacon_transmitters": 3,
+      "n_frames": 1973185,
+      "n_attack": 1310,
+      "V1": {
+        "frames": 11257,
+        "frame_coverage": 0.005704989648715148,
+        "attack_frames": 1310,
+        "attack_coverage": 1.0,
+        "normal_coverage": 0.005044437400950872
+      },
+      "V2": {
+        "frames": 7624,
+        "frame_coverage": 0.003863803951479461,
+        "attack_frames": 1310,
+        "attack_coverage": 1.0,
+        "normal_coverage": 0.00320202852614897
+      }
+    }
+  },
+  "detection_chrono": {
+    "V1|P-managed": {
+      "macro_f1": 0.9865723892982992,
+      "accuracy": 0.9860476203830945,
+      "per_class_f1": {
+        "Flooding": 0.9997253501785224,
+        "Impersonation": 0.9612445628747208,
+        "Normal": 0.9886866475069568,
+        "State": 0.9966329966329966
+      },
+      "n_train": 443966,
+      "n_test": 71314,
+      "test_class_counts": [
+        14565,
+        13246,
+        43355,
+        148
+      ]
+    },
+    "V1|P-monitor": {
+      "macro_f1": 0.9975072987467721,
+      "accuracy": 0.9972095240766189,
+      "per_class_f1": {
+        "Flooding": 0.9995194617972128,
+        "Impersonation": 0.9927034752519934,
+        "Normal": 0.9978062579378825,
+        "State": 1.0
+      },
+      "n_train": 443966,
+      "n_test": 71314,
+      "test_class_counts": [
+        14565,
+        13246,
+        43355,
+        148
+      ]
+    },
+    "V2|P-managed": {
+      "macro_f1": 0.9972807070012444,
+      "accuracy": 0.9988635776641356,
+      "per_class_f1": {
+        "Flooding": 0.9999656723078507,
+        "Impersonation": 0.9924502402196294,
+        "Normal": 0.9967069154774972,
+        "State": 1.0
+      },
+      "n_train": 71341,
+      "n_test": 19359,
+      "test_class_counts": [
+        14565,
+        1468,
+        3178,
+        148
+      ]
+    },
+    "V2|P-monitor": {
+      "macro_f1": 0.9972807070012444,
+      "accuracy": 0.9988635776641356,
+      "per_class_f1": {
+        "Flooding": 0.9999656723078507,
+        "Impersonation": 0.9924502402196294,
+        "Normal": 0.9967069154774972,
+        "State": 1.0
+      },
+      "n_train": 71341,
+      "n_test": 19359,
+      "test_class_counts": [
+        14565,
+        1468,
+        3178,
+        148
+      ]
+    }
+  },
+  "runtime_min": 0.6
+}

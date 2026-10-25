@@ -1,0 +1,112 @@
+{
+  "SHAP-only": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "macro_f1": 0.9983847643689893,
+    "accuracy": 0.9998771804366235,
+    "jaccard_mean": 0.8272727272727274,
+    "jaccard_std": 0.13630750808944805,
+    "top10_features": [
+      "frame.len",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.data_rate",
+      "radiotap.datarate",
+      "wlan_radio.start_tsf",
+      "wlan.fc.subtype",
+      "wlan_radio.phy",
+      "wlan_radio.timestamp",
+      "wlan.duration"
+    ]
+  },
+  "w/o Domain": {
+    "alpha": 0.5,
+    "beta": 0.38,
+    "gamma": 0.0,
+    "delta": 0.12,
+    "macro_f1": 0.993840893988321,
+    "accuracy": 0.9998366855805828,
+    "jaccard_mean": 0.7477855477855477,
+    "jaccard_std": 0.130627673528855,
+    "top10_features": [
+      "frame.len",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "wlan_radio.phy",
+      "wlan.duration",
+      "wlan_radio.start_tsf",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta"
+    ]
+  },
+  "w/o Cost": {
+    "alpha": 0.44,
+    "beta": 0.33,
+    "gamma": 0.22,
+    "delta": 0.0,
+    "macro_f1": 0.9931800223447045,
+    "accuracy": 0.9997832857704191,
+    "jaccard_mean": 0.7608391608391608,
+    "jaccard_std": 0.2052817818823137,
+    "top10_features": [
+      "frame.len",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "wlan_radio.phy",
+      "wlan.duration",
+      "frame.time_delta",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta_displayed"
+    ]
+  },
+  "w/o Psi": {
+    "alpha": 0.57,
+    "beta": 0.0,
+    "gamma": 0.29,
+    "delta": 0.14,
+    "macro_f1": 0.9980242773710946,
+    "accuracy": 0.9998482555394516,
+    "jaccard_mean": 0.8121212121212121,
+    "jaccard_std": 0.14553869619658893,
+    "top10_features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "radiotap.datarate",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ]
+  },
+  "REALISE full": {
+    "alpha": 0.4,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "delta": 0.1,
+    "macro_f1": 0.9931917878447452,
+    "accuracy": 0.9997841757672552,
+    "jaccard_mean": 0.8121212121212121,
+    "jaccard_std": 0.14553869619658893,
+    "top10_features": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "wlan.duration",
+      "wlan_radio.phy",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ]
+  }
+}

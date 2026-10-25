@@ -1,0 +1,264 @@
+{
+  "experiment": "E5",
+  "realise_jaccard": {
+    "5": {
+      "mean": 0.8,
+      "std": 0.17213259316477408,
+      "pairs": [
+        0.6666666666666666,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "10": {
+      "mean": 0.8121212121212121,
+      "std": 0.14553869619658893,
+      "pairs": [
+        0.8181818181818182,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8181818181818182,
+        0.8181818181818182,
+        0.6666666666666666,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "15": {
+      "mean": 1.0,
+      "std": 0.0,
+      "pairs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "shap_jaccard": {
+    "5": {
+      "mean": 0.6857142857142857,
+      "std": 0.19205693285402126,
+      "pairs": [
+        0.42857142857142855,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.42857142857142855,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "10": {
+      "mean": 0.8272727272727274,
+      "std": 0.13630750808944805,
+      "pairs": [
+        0.8181818181818182,
+        1.0,
+        1.0,
+        0.6666666666666666,
+        0.8181818181818182,
+        0.8181818181818182,
+        0.8181818181818182,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "15": {
+      "mean": 1.0,
+      "std": 0.0,
+      "pairs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "rfe_jaccard": {
+    "5": {
+      "mean": 0.6761904761904762,
+      "std": 0.13617530533033154,
+      "pairs": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0,
+        0.42857142857142855,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "10": {
+      "mean": 0.7757575757575759,
+      "std": 0.1089786178526156,
+      "pairs": [
+        0.8181818181818182,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8181818181818182,
+        0.8181818181818182,
+        0.8181818181818182,
+        0.8181818181818182,
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    "15": {
+      "mean": 1.0,
+      "std": 0.0,
+      "pairs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "realise_spearman_mean": 0.8665393687747869,
+  "realise_spearman_std": 0.11625434819572564,
+  "realise_kendall_mean": 0.8079599358161795,
+  "realise_kendall_std": 0.1010967492993361,
+  "shap_spearman_mean": 0.8204418639617919,
+  "shap_spearman_std": 0.11593189113756557,
+  "shap_kendall_mean": 0.7188701617060487,
+  "shap_kendall_std": 0.12788187011959948,
+  "rfe_spearman_mean": 0.7746247784344313,
+  "rfe_spearman_std": 0.10864536296898171,
+  "rfe_kendall_mean": 0.6436655877972776,
+  "rfe_kendall_std": 0.1399320617332546,
+  "wilcoxon_tests": {
+    "jaccard_k10": {
+      "significant": false,
+      "p": 0.31731050786291415,
+      "effect_size": -1.0,
+      "statistic": 0.0,
+      "holm_corrected_p": 0.31731050786291415,
+      "holm_significant": false
+    },
+    "jaccard_k15": {
+      "significant": false,
+      "p": 1.0,
+      "effect_size": 0.0
+    },
+    "spearman": {
+      "significant": true,
+      "p": 0.03569190011680441,
+      "effect_size": 0.4,
+      "statistic": 3.0,
+      "holm_corrected_p": 0.10707570035041324,
+      "holm_significant": false
+    },
+    "kendall": {
+      "significant": true,
+      "p": 0.04181054297657881,
+      "effect_size": 0.4,
+      "statistic": 3.5,
+      "holm_corrected_p": 0.08362108595315762,
+      "holm_significant": false
+    }
+  },
+  "realise_selection_freq": {
+    "5": {
+      "frame.len": 5,
+      "radiotap.dbm_antsignal": 5,
+      "radiotap.timestamp.ts": 5,
+      "wlan.fc.subtype": 5
+    },
+    "10": {
+      "frame.len": 5,
+      "radiotap.dbm_antsignal": 5,
+      "radiotap.timestamp.ts": 5,
+      "wlan.fc.subtype": 5,
+      "wlan.duration": 5,
+      "wlan_radio.phy": 5,
+      "frame.time_delta": 5
+    },
+    "15": {
+      "frame.len": 5,
+      "radiotap.dbm_antsignal": 5,
+      "wlan_radio.data_rate": 5,
+      "radiotap.timestamp.ts": 5,
+      "wlan.fc.subtype": 5,
+      "wlan.duration": 5,
+      "wlan_radio.phy": 5,
+      "frame.time_delta": 5,
+      "frame.time_delta_displayed": 5,
+      "wlan_radio.signal_dbm": 5,
+      "wlan_radio.timestamp": 5,
+      "wlan_radio.duration": 5,
+      "wlan_radio.start_tsf": 5,
+      "wlan_radio.end_tsf": 5,
+      "radiotap.datarate": 5
+    }
+  },
+  "shap_selection_freq": {
+    "5": {
+      "frame.len": 5,
+      "radiotap.timestamp.ts": 5,
+      "radiotap.dbm_antsignal": 5
+    },
+    "10": {
+      "frame.len": 5,
+      "radiotap.timestamp.ts": 5,
+      "wlan_radio.data_rate": 5,
+      "radiotap.dbm_antsignal": 5,
+      "wlan.fc.subtype": 5,
+      "wlan_radio.phy": 5,
+      "wlan_radio.start_tsf": 5,
+      "wlan.duration": 5
+    },
+    "15": {
+      "frame.len": 5,
+      "radiotap.timestamp.ts": 5,
+      "wlan_radio.data_rate": 5,
+      "radiotap.dbm_antsignal": 5,
+      "wlan.fc.subtype": 5,
+      "wlan_radio.timestamp": 5,
+      "wlan_radio.phy": 5,
+      "wlan_radio.start_tsf": 5,
+      "wlan.duration": 5,
+      "wlan_radio.signal_dbm": 5,
+      "wlan_radio.end_tsf": 5,
+      "frame.time_delta_displayed": 5,
+      "wlan_radio.duration": 5,
+      "radiotap.datarate": 5,
+      "frame.time_delta": 5
+    }
+  }
+}

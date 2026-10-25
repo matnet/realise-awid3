@@ -1,0 +1,97 @@
+{
+  "SHAP-only": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "macro_f1": 0.9673560764905421,
+    "accuracy": 0.9974105542054797,
+    "jaccard_mean": 0.825,
+    "jaccard_std": 0.12076147288491199,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "frame.len",
+      "wlan.fc.subtype",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "wlan_radio.duration",
+      "radiotap.datarate"
+    ]
+  },
+  "w/o Domain": {
+    "alpha": 0.5,
+    "beta": 0.38,
+    "gamma": 0.0,
+    "delta": 0.12,
+    "macro_f1": 0.9748853637359964,
+    "accuracy": 0.9979841571663213,
+    "jaccard_mean": 0.825,
+    "jaccard_std": 0.12076147288491199,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "frame.len",
+      "wlan.fc.subtype",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta"
+    ]
+  },
+  "w/o Cost": {
+    "alpha": 0.44,
+    "beta": 0.33,
+    "gamma": 0.22,
+    "delta": 0.0,
+    "macro_f1": 0.9748991846764898,
+    "accuracy": 0.9979854921615754,
+    "jaccard_mean": 0.825,
+    "jaccard_std": 0.12076147288491199,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta"
+    ]
+  },
+  "w/o Psi": {
+    "alpha": 0.57,
+    "beta": 0.0,
+    "gamma": 0.29,
+    "delta": 0.14,
+    "macro_f1": 0.9720532639359498,
+    "accuracy": 0.9977296180712077,
+    "jaccard_mean": 0.7472222222222222,
+    "jaccard_std": 0.1939809290189251,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "frame.len",
+      "wlan.fc.subtype",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "radiotap.datarate",
+      "frame.time_delta"
+    ]
+  },
+  "REALISE full": {
+    "alpha": 0.4,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "delta": 0.1,
+    "macro_f1": 0.9748952262113784,
+    "accuracy": 0.9979850471631573,
+    "jaccard_mean": 0.7611111111111111,
+    "jaccard_std": 0.14884097257340828,
+    "top10_features": [
+      "wlan_radio.data_rate",
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "wlan_radio.signal_dbm"
+    ]
+  }
+}

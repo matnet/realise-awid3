@@ -1,0 +1,222 @@
+{
+  "config": {
+    "alpha": 0.4,
+    "beta": 0.3,
+    "gamma": 0.2,
+    "delta": 0.1
+  },
+  "consensus_scores": {
+    "frame.len": {
+      "mean": 0.6568663439715486,
+      "std": 0.10305539764821067
+    },
+    "frame.time_delta": {
+      "mean": 0.47074729785411834,
+      "std": 0.0039297056160129745
+    },
+    "frame.time_delta_displayed": {
+      "mean": 0.4617282455486946,
+      "std": 0.006763648699327592
+    },
+    "radiotap.datarate": {
+      "mean": 0.5437143973498001,
+      "std": 0.10750250933960716
+    },
+    "radiotap.dbm_antsignal": {
+      "mean": 0.6206263085347441,
+      "std": 0.04887749163223874
+    },
+    "radiotap.timestamp.ts": {
+      "mean": 0.6584780169120282,
+      "std": 0.03779421376939037
+    },
+    "wlan.duration": {
+      "mean": 0.48779683879038416,
+      "std": 0.029864202980328085
+    },
+    "wlan.fc.subtype": {
+      "mean": 0.6866719345554608,
+      "std": 0.15848167885912107
+    },
+    "wlan_radio.duration": {
+      "mean": 0.4552103416787901,
+      "std": 0.005984338150094629
+    },
+    "wlan_radio.data_rate": {
+      "mean": 0.5440378660742035,
+      "std": 0.14345106808865107
+    },
+    "wlan_radio.end_tsf": {
+      "mean": 0.3091464863978329,
+      "std": 0.029044676626228488
+    },
+    "wlan_radio.signal_dbm": {
+      "mean": 0.4327676994125079,
+      "std": 0.026626026325394944
+    },
+    "wlan_radio.start_tsf": {
+      "mean": 0.30238339315675933,
+      "std": 0.033274010865794464
+    },
+    "wlan_radio.phy": {
+      "mean": 0.5364380622392749,
+      "std": 0.06610594966026831
+    },
+    "wlan_radio.timestamp": {
+      "mean": 0.30366618430551245,
+      "std": 0.03385275851288601
+    }
+  },
+  "consensus_rank": [
+    "wlan.fc.subtype",
+    "radiotap.timestamp.ts",
+    "frame.len",
+    "radiotap.dbm_antsignal",
+    "wlan_radio.data_rate",
+    "radiotap.datarate",
+    "wlan_radio.phy",
+    "wlan.duration",
+    "frame.time_delta",
+    "frame.time_delta_displayed",
+    "wlan_radio.duration",
+    "wlan_radio.signal_dbm",
+    "wlan_radio.end_tsf",
+    "wlan_radio.timestamp",
+    "wlan_radio.start_tsf"
+  ],
+  "results": {
+    "REALISE_k5": {
+      "k": 5,
+      "macro_f1": 0.9976656649654015,
+      "accuracy": 0.9998193306422796,
+      "per_class_recall": {
+        "Normal": 0.9998685075608152,
+        "Flooding": 0.9997173411221557,
+        "Impersonation": 0.9998197140219349,
+        "State": 1.0
+      },
+      "per_class_fpr": {
+        "Normal": 7.417783979744505e-05,
+        "Flooding": 0.00010422413219932685,
+        "Impersonation": 0.00019937087413052148,
+        "State": 0.0
+      },
+      "train_time_s": 14.88529896736145,
+      "infer_time_s": 0.10529184341430664,
+      "model_size_mb": 0.045327186584472656,
+      "selected_features": [
+        "wlan.fc.subtype",
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.data_rate"
+      ],
+      "reduction_pct": 66.7
+    },
+    "REALISE_k10": {
+      "k": 10,
+      "macro_f1": 0.9980242773710946,
+      "accuracy": 0.9998482555394516,
+      "per_class_recall": {
+        "Normal": 0.9999561691869384,
+        "Flooding": 0.9997644509351298,
+        "Impersonation": 0.999847869514731,
+        "State": 1.0
+      },
+      "per_class_fpr": {
+        "Normal": 4.675451720566233e-05,
+        "Flooding": 0.00010377489025019183,
+        "Impersonation": 0.00013291391608701432,
+        "State": 0.0
+      },
+      "train_time_s": 22.54656457901001,
+      "infer_time_s": 0.1333916187286377,
+      "model_size_mb": 0.040749549865722656,
+      "selected_features": [
+        "wlan.fc.subtype",
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.data_rate",
+        "radiotap.datarate",
+        "wlan_radio.phy",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed"
+      ],
+      "reduction_pct": 33.3
+    },
+    "REALISE_k15": {
+      "k": 15,
+      "macro_f1": 0.993823243708543,
+      "accuracy": 0.9998353505853287,
+      "per_class_recall": {
+        "Normal": 0.9999561691869384,
+        "Flooding": 0.9996231214962077,
+        "Impersonation": 0.9998365164934423,
+        "State": 0.9990909090909091
+      },
+      "per_class_fpr": {
+        "Normal": 4.3158015882149846e-05,
+        "Flooding": 0.0001019779224536517,
+        "Impersonation": 0.0002215231934783572,
+        "State": 1.6473004974402285e-05
+      },
+      "train_time_s": 37.51168870925903,
+      "infer_time_s": 0.16791534423828125,
+      "model_size_mb": 0.036538124084472656,
+      "selected_features": [
+        "wlan.fc.subtype",
+        "radiotap.timestamp.ts",
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.data_rate",
+        "radiotap.datarate",
+        "wlan_radio.phy",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed",
+        "wlan_radio.duration",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.end_tsf",
+        "wlan_radio.timestamp",
+        "wlan_radio.start_tsf"
+      ],
+      "reduction_pct": 0.0
+    }
+  },
+  "psi": {
+    "frame.len": 0.9871428571428571,
+    "frame.time_delta": 0.9928571428571429,
+    "frame.time_delta_displayed": 0.9871428571428571,
+    "radiotap.datarate": 0.9628571428571429,
+    "radiotap.dbm_antsignal": 0.9885714285714285,
+    "radiotap.timestamp.ts": 0.9928571428571429,
+    "wlan.duration": 0.9842857142857143,
+    "wlan.fc.subtype": 0.9614285714285714,
+    "wlan_radio.duration": 0.9928571428571429,
+    "wlan_radio.data_rate": 0.9657142857142857,
+    "wlan_radio.end_tsf": 0.9714285714285714,
+    "wlan_radio.signal_dbm": 0.9928571428571429,
+    "wlan_radio.start_tsf": 0.9714285714285714,
+    "wlan_radio.phy": 0.9657142857142857,
+    "wlan_radio.timestamp": 0.98
+  },
+  "feature_names": [
+    "frame.len",
+    "frame.time_delta",
+    "frame.time_delta_displayed",
+    "radiotap.datarate",
+    "radiotap.dbm_antsignal",
+    "radiotap.timestamp.ts",
+    "wlan.duration",
+    "wlan.fc.subtype",
+    "wlan_radio.duration",
+    "wlan_radio.data_rate",
+    "wlan_radio.end_tsf",
+    "wlan_radio.signal_dbm",
+    "wlan_radio.start_tsf",
+    "wlan_radio.phy",
+    "wlan_radio.timestamp"
+  ]
+}

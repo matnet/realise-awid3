@@ -1,0 +1,7 @@
+{
+  "train_time_s": 31.3,
+  "model_mb": 0.0862,
+  "amort_us": 0.03311,
+  "single_ms_mean": 0.07621,
+  "single_ms_p95": 0.09704
+}

@@ -1,0 +1,78 @@
+{
+  "design": {
+    "RF": "RandomForest(n_estimators=50, max_depth=20, max_samples=0.1, class_weight=balanced_subsample)",
+    "LGBM": "LightGBM(n_estimators=200, lr=0.1, num_leaves=63, class_weight=balanced)",
+    "LGBM-reg": "LightGBM(n_estimators=300, lr=0.05, num_leaves=63, class_weight=balanced, min_child_samples=100, reg_lambda=1, max_delta_step=1)",
+    "lgbm_sanity": "1M-row random-split subsample: LGBM 0.9971, LGBM-reg 0.9963, no class weight 0.5844 (experiments/multiclf/lgbm_config_check.py)",
+    "prep": "train-only median impute + StandardScaler (as E9')"
+  },
+  "chrono_top7_subsets": {
+    "REALISE": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.duration",
+      "radiotap.datarate",
+      "frame.time_delta"
+    ],
+    "SHAP-only": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "radiotap.datarate",
+      "wlan_radio.duration",
+      "wlan_radio.data_rate"
+    ],
+    "RFE": [
+      "wlan_radio.duration",
+      "radiotap.dbm_antsignal",
+      "radiotap.datarate",
+      "wlan_radio.signal_dbm",
+      "wlan.fc.subtype",
+      "frame.len",
+      "frame.time_delta_displayed"
+    ]
+  },
+  "A_chrono_top7|REALISE|RF": {
+    "macro_f1": 0.9359182003645008,
+    "per_class_f1": {
+      "Flooding": 0.9935355544505221,
+      "Impersonation": 0.9411104694332151,
+      "Normal": 0.9990688533105913,
+      "State": 0.8099579242636746
+    },
+    "fit_s": 125.7
+  },
+  "A_chrono_top7|REALISE|LGBM": {
+    "macro_f1": 0.560409824881042,
+    "per_class_f1": {
+      "Flooding": 0.7188799433778643,
+      "Impersonation": 0.4472954843063377,
+      "Normal": 0.9743180470934487,
+      "State": 0.10114582474651719
+    },
+    "fit_s": 158.4
+  },
+  "A_chrono_top7|REALISE|LGBM-reg": {
+    "macro_f1": 0.9391466375847067,
+    "per_class_f1": {
+      "Flooding": 0.9938682474256835,
+      "Impersonation": 0.9763005058390058,
+      "Normal": 0.9994879127991204,
+      "State": 0.786929884275017
+    },
+    "fit_s": 183.3
+  },
+  "A_chrono_top7|SHAP-only|RF": {
+    "macro_f1": 0.9295396335341951,
+    "per_class_f1": {
+      "Flooding": 0.9927424739454814,
+      "Impersonation": 0.9039630029705644,
+      "Normal": 0.9985104138292136,
+      "State": 0.8229426433915212
+    },
+    "fit_s": 137.0
+  }
+}

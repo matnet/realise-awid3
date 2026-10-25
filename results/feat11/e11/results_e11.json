@@ -1,0 +1,964 @@
+{
+  "profiles": {
+    "P-monitor": [
+      "frame.len",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "radiotap.datarate",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "wlan.fc.subtype",
+      "wlan_radio.duration",
+      "wlan_radio.data_rate",
+      "wlan_radio.signal_dbm",
+      "wlan_radio.phy"
+    ],
+    "P-managed": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.signal_dbm"
+    ],
+    "P-managed-strict": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ]
+  },
+  "sources": {
+    "nl80211.h NL80211_CMD_FRAME": "RX notification of mgmt frames not processed in kernel; NL80211_ATTR_FRAME = frame contents incl. header; NL80211_ATTR_WIPHY_FREQ; optional NL80211_ATTR_RX_HW_TIMESTAMP",
+    "nl80211.h NL80211_ATTR_RX_SIGNAL_DBM": "signal strength in dBm; added to received frames 'depending on the driver capabilities'",
+    "nl80211.h NL80211_CMD_DEAUTHENTICATE/DISASSOCIATE": "MLME notifications for deauth/disassoc frames",
+    "nl80211.h NL80211_CMD_UNPROT_DEAUTHENTICATE/DISASSOCIATE": "unprotected deauth/disassoc dropped when MFP in use",
+    "nl80211.h NL80211_STA_INFO_RX_BITRATE": "last unicast DATA frame rx rate (station level, not per management frame)"
+  },
+  "notes": [
+    "frame.len in AWID3 (tshark) includes the radiotap header; a managed client observes the 802.11 length, i.e. a per-device constant offset. Treated as available.",
+    "frame.time_delta* on a managed client are host-clock inter-arrival times between frames delivered to userspace (a subset of air frames). Treated as available; semantics differ.",
+    "Frame-level observability (a client sees only frames addressed to it / its BSS) is NOT simulated here; this experiment constrains features, not frames."
+  ],
+  "part2_survival": {
+    "REALISE|P-managed": {
+      "kept": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "frame.time_delta",
+        "wlan_radio.signal_dbm"
+      ],
+      "lost": [
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.8571428571428571
+    },
+    "SHAP-only|P-managed": {
+      "kept": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "lost": [
+        "wlan_radio.data_rate",
+        "wlan_radio.duration"
+      ],
+      "survival": 0.7142857142857143
+    },
+    "RFE|P-managed": {
+      "kept": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "lost": [
+        "wlan_radio.duration",
+        "radiotap.datarate",
+        "wlan_radio.phy",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.42857142857142855
+    },
+    "MI|P-managed": {
+      "kept": [
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm"
+      ],
+      "lost": [
+        "wlan_radio.duration",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.7142857142857143
+    },
+    "RF|P-managed": {
+      "kept": [
+        "wlan.duration",
+        "frame.len",
+        "wlan_radio.signal_dbm",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype"
+      ],
+      "lost": [
+        "wlan_radio.duration",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.7142857142857143
+    },
+    "REALISE|P-managed-strict": {
+      "kept": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta"
+      ],
+      "lost": [
+        "wlan_radio.data_rate",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm"
+      ],
+      "survival": 0.5714285714285714
+    },
+    "SHAP-only|P-managed-strict": {
+      "kept": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "wlan.duration"
+      ],
+      "lost": [
+        "wlan_radio.data_rate",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "survival": 0.42857142857142855
+    },
+    "RFE|P-managed-strict": {
+      "kept": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "lost": [
+        "wlan_radio.duration",
+        "radiotap.datarate",
+        "wlan_radio.phy",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.42857142857142855
+    },
+    "MI|P-managed-strict": {
+      "kept": [
+        "frame.len",
+        "wlan.duration",
+        "wlan.fc.subtype"
+      ],
+      "lost": [
+        "wlan_radio.duration",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.42857142857142855
+    },
+    "RF|P-managed-strict": {
+      "kept": [
+        "wlan.duration",
+        "frame.len",
+        "wlan.fc.subtype"
+      ],
+      "lost": [
+        "wlan_radio.signal_dbm",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.duration",
+        "wlan_radio.data_rate"
+      ],
+      "survival": 0.42857142857142855
+    }
+  },
+  "part3_constrained_rankings": {
+    "SHAP-only": [
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "wlan.fc.subtype",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta_displayed",
+      "frame.time_delta"
+    ],
+    "RFE": [
+      "wlan.fc.subtype",
+      "frame.len",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta_displayed",
+      "frame.time_delta"
+    ],
+    "MI": [
+      "frame.len",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "wlan.fc.subtype",
+      "wlan_radio.signal_dbm",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ],
+    "RF": [
+      "frame.len",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "radiotap.dbm_antsignal",
+      "wlan.fc.subtype",
+      "frame.time_delta",
+      "frame.time_delta_displayed"
+    ],
+    "REALISE": [
+      "frame.len",
+      "wlan.fc.subtype",
+      "wlan.duration",
+      "radiotap.dbm_antsignal",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.signal_dbm"
+    ]
+  },
+  "heldout": {
+    "ceiling|P-monitor": {
+      "features": [
+        "frame.len",
+        "frame.time_delta",
+        "frame.time_delta_displayed",
+        "radiotap.datarate",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan.fc.subtype",
+        "wlan_radio.duration",
+        "wlan_radio.data_rate",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.phy"
+      ],
+      "macro_f1": 0.9752093450376242,
+      "per_class_f1": {
+        "Flooding": 0.9936622018948056,
+        "Impersonation": 0.9104653909756674,
+        "Normal": 0.9989856179582215,
+        "State": 0.9977241693218024
+      }
+    },
+    "ceiling|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9794620635702732,
+      "per_class_f1": {
+        "Flooding": 0.9931214627775359,
+        "Impersonation": 0.9300691623668899,
+        "Normal": 0.9992030836821215,
+        "State": 0.9954545454545455
+      }
+    },
+    "ceiling|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed"
+      ],
+      "macro_f1": 0.9545169292811585,
+      "per_class_f1": {
+        "Flooding": 0.9554377658125747,
+        "Impersonation": 0.8677414048363218,
+        "Normal": 0.998071811596247,
+        "State": 0.9968167348794906
+      }
+    },
+    "survivors|REALISE|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "frame.time_delta",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9796834608445879,
+      "per_class_f1": {
+        "Flooding": 0.9931214627775359,
+        "Impersonation": 0.9300487419312343,
+        "Normal": 0.9992033110990626,
+        "State": 0.9963603275705186
+      }
+    },
+    "survivors|SHAP-only|P-managed": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9860860154955531,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588495074170535,
+        "Normal": 0.9994738654713085,
+        "State": 0.9968167348794906
+      }
+    },
+    "survivors|RFE|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "survivors|MI|P-managed": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9859671984587353,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588277923724975,
+        "Normal": 0.9994734108844471,
+        "State": 0.9963636363636363
+      }
+    },
+    "survivors|RF|P-managed": {
+      "features": [
+        "wlan.duration",
+        "frame.len",
+        "wlan_radio.signal_dbm",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype"
+      ],
+      "macro_f1": 0.9860915013259123,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588712234452145,
+        "Normal": 0.9994740927645842,
+        "State": 0.9968167348794906
+      }
+    },
+    "survivors|REALISE|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta"
+      ],
+      "macro_f1": 0.9545124116379724,
+      "per_class_f1": {
+        "Flooding": 0.9554377658125747,
+        "Impersonation": 0.8677235621902823,
+        "Normal": 0.9980715836695417,
+        "State": 0.9968167348794906
+      }
+    },
+    "survivors|SHAP-only|P-managed-strict": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "survivors|RFE|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "survivors|MI|P-managed-strict": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "wlan.fc.subtype"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "survivors|RF|P-managed-strict": {
+      "features": [
+        "wlan.duration",
+        "frame.len",
+        "wlan.fc.subtype"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "constrained|SHAP-only|k3": {
+      "features": [
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9784325318389289,
+      "per_class_f1": {
+        "Flooding": 0.9856562689017541,
+        "Impersonation": 0.9471634776770729,
+        "Normal": 0.99930427938613,
+        "State": 0.9816061013907582
+      }
+    },
+    "constrained|SHAP-only|k5": {
+      "features": [
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9859726840432448,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588495074170535,
+        "Normal": 0.9994736381779293,
+        "State": 0.9963636363636363
+      }
+    },
+    "constrained|RFE|k3": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "constrained|RFE|k5": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "wlan_radio.signal_dbm",
+        "radiotap.dbm_antsignal"
+      ],
+      "macro_f1": 0.9859726840432448,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588495074170535,
+        "Normal": 0.9994736381779293,
+        "State": 0.9963636363636363
+      }
+    },
+    "constrained|MI|k3": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal"
+      ],
+      "macro_f1": 0.9784325318389289,
+      "per_class_f1": {
+        "Flooding": 0.9856562689017541,
+        "Impersonation": 0.9471634776770729,
+        "Normal": 0.99930427938613,
+        "State": 0.9816061013907582
+      }
+    },
+    "constrained|MI|k5": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9859671984587353,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588277923724975,
+        "Normal": 0.9994734108844471,
+        "State": 0.9963636363636363
+      }
+    },
+    "constrained|RF|k3": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9735912427273413,
+      "per_class_f1": {
+        "Flooding": 0.979709273613467,
+        "Impersonation": 0.9238020424194815,
+        "Normal": 0.9989910870644816,
+        "State": 0.9918625678119349
+      }
+    },
+    "constrained|RF|k5": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "wlan_radio.signal_dbm",
+        "radiotap.dbm_antsignal",
+        "wlan.fc.subtype"
+      ],
+      "macro_f1": 0.9860915013259123,
+      "per_class_f1": {
+        "Flooding": 0.98920395421436,
+        "Impersonation": 0.9588712234452145,
+        "Normal": 0.9994740927645842,
+        "State": 0.9968167348794906
+      }
+    },
+    "constrained|REALISE|k3": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9436733742283949,
+      "per_class_f1": {
+        "Flooding": 0.9346387824911411,
+        "Impersonation": 0.8610413219764282,
+        "Normal": 0.9977466663086334,
+        "State": 0.9812667261373773
+      }
+    },
+    "constrained|REALISE|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "frame.time_delta"
+      ],
+      "macro_f1": 0.9831764768483306,
+      "per_class_f1": {
+        "Flooding": 0.9924301748890629,
+        "Impersonation": 0.9441087950061309,
+        "Normal": 0.999350202618638,
+        "State": 0.9968167348794906
+      }
+    }
+  },
+  "chrono": {
+    "ceiling|P-monitor": {
+      "features": [
+        "frame.len",
+        "frame.time_delta",
+        "frame.time_delta_displayed",
+        "radiotap.datarate",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan.fc.subtype",
+        "wlan_radio.duration",
+        "wlan_radio.data_rate",
+        "wlan_radio.signal_dbm",
+        "wlan_radio.phy"
+      ],
+      "macro_f1": 0.8929402958284571,
+      "per_class_f1": {
+        "Flooding": 0.9940787080817632,
+        "Impersonation": 0.7861488743252271,
+        "Normal": 0.9971732157624092,
+        "State": 0.7943603851444292
+      }
+    },
+    "ceiling|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed",
+        "radiotap.dbm_antsignal",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9233581811488887,
+      "per_class_f1": {
+        "Flooding": 0.9941547677901532,
+        "Impersonation": 0.9064384949129994,
+        "Normal": 0.9984790767479725,
+        "State": 0.7943603851444292
+      }
+    },
+    "ceiling|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta",
+        "frame.time_delta_displayed"
+      ],
+      "macro_f1": 0.9118235510605198,
+      "per_class_f1": {
+        "Flooding": 0.9722819355665333,
+        "Impersonation": 0.8995631858514832,
+        "Normal": 0.9980449133553336,
+        "State": 0.777404169468729
+      }
+    },
+    "survivors|REALISE|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "frame.time_delta",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9233579931518061,
+      "per_class_f1": {
+        "Flooding": 0.994140312613595,
+        "Impersonation": 0.9064521981012276,
+        "Normal": 0.9984790767479725,
+        "State": 0.7943603851444292
+      }
+    },
+    "survivors|SHAP-only|P-managed": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      }
+    },
+    "survivors|RFE|P-managed": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      }
+    },
+    "survivors|REALISE|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration",
+        "frame.time_delta"
+      ],
+      "macro_f1": 0.9118235510605198,
+      "per_class_f1": {
+        "Flooding": 0.9722819355665333,
+        "Impersonation": 0.8995631858514832,
+        "Normal": 0.9980449133553336,
+        "State": 0.777404169468729
+      }
+    },
+    "constrained|SHAP-only|k3": {
+      "features": [
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9153500494495046,
+      "per_class_f1": {
+        "Flooding": 0.9897584261536236,
+        "Impersonation": 0.8581419443964773,
+        "Normal": 0.9975337375269709,
+        "State": 0.8159660897209466
+      }
+    },
+    "constrained|RF|k3": {
+      "features": [
+        "frame.len",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9349737320583839,
+      "per_class_f1": {
+        "Flooding": 0.9879577220746217,
+        "Impersonation": 0.9304415909802694,
+        "Normal": 0.9987198144669005,
+        "State": 0.8227758007117437
+      }
+    },
+    "constrained|REALISE|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "wlan.duration",
+        "radiotap.dbm_antsignal",
+        "frame.time_delta"
+      ],
+      "macro_f1": 0.9108689057428005,
+      "per_class_f1": {
+        "Flooding": 0.9940100607717135,
+        "Impersonation": 0.8573811509591326,
+        "Normal": 0.997724026095927,
+        "State": 0.7943603851444292
+      }
+    },
+    "survivors|MI|P-managed": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "survivors|RF|P-managed": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "survivors|SHAP-only|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    },
+    "survivors|RFE|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    },
+    "survivors|MI|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    },
+    "survivors|RF|P-managed-strict": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    },
+    "constrained|SHAP-only|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "constrained|RFE|k3": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    },
+    "constrained|RFE|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "constrained|MI|k3": {
+      "features": [
+        "frame.len",
+        "radiotap.dbm_antsignal",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9153500494495046,
+      "per_class_f1": {
+        "Flooding": 0.9897584261536236,
+        "Impersonation": 0.8581419443964773,
+        "Normal": 0.9975337375269709,
+        "State": 0.8159660897209466
+      },
+      "same_as": "constrained|SHAP-only|k3"
+    },
+    "constrained|MI|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "constrained|RF|k5": {
+      "features": [
+        "frame.len",
+        "wlan.fc.subtype",
+        "radiotap.dbm_antsignal",
+        "wlan.duration",
+        "wlan_radio.signal_dbm"
+      ],
+      "macro_f1": 0.9248968776552271,
+      "per_class_f1": {
+        "Flooding": 0.9920211222654209,
+        "Impersonation": 0.9149320998636067,
+        "Normal": 0.9985469732632799,
+        "State": 0.7940873152286009
+      },
+      "same_as": "survivors|SHAP-only|P-managed"
+    },
+    "constrained|REALISE|k3": {
+      "features": [
+        "wlan.fc.subtype",
+        "frame.len",
+        "wlan.duration"
+      ],
+      "macro_f1": 0.9070352731426975,
+      "per_class_f1": {
+        "Flooding": 0.9564038789369254,
+        "Impersonation": 0.9036118828809575,
+        "Normal": 0.9978190724306701,
+        "State": 0.770306258322237
+      },
+      "same_as": "survivors|RFE|P-managed"
+    }
+  },
+  "runtime_min": 17.7
+}

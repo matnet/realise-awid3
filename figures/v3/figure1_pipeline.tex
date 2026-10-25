@@ -1,0 +1,48 @@
+% REALISE v3 -- Fig. 1: framework pipeline (single-column, vector)
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  stage/.style={rectangle, rounded corners=2pt, draw=blue!55!black, fill=blue!8,
+                text width=2.05cm, minimum height=1.05cm, align=center, inner sep=2pt},
+  det/.style={rectangle, rounded corners=1.5pt, draw=black!45, fill=black!3,
+              text width=5.35cm, minimum height=1.05cm, align=left, inner sep=3pt,
+              font=\sffamily\tiny},
+  hl/.style={det, draw=red!60!black, fill=red!4},
+  arr/.style={-{Stealth[length=4pt]}, thick, blue!55!black},
+  lnk/.style={densely dotted, black!50},
+  node distance=0.28cm
+]
+% stages
+\node[stage] (s1) {\textbf{1. Leakage-audited}\\\textbf{preprocessing}};
+\node[stage, below=of s1] (s2) {\textbf{2. Baseline}\\\textbf{modelling}};
+\node[stage, below=of s2] (s3) {\textbf{3. Per-fold}\\\textbf{explainability}};
+\node[stage, below=of s3] (s4) {\textbf{4. Per-fold multi-}\\\textbf{criteria scoring}};
+\node[stage, below=of s4] (s5) {\textbf{5. Consensus}\\\textbf{selection \& evaluation}};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a) -- (\b);
+
+% details
+\node[hl, right=0.32cm of s1] (d1) {AWID3, 5 management-frame attacks, 227 CSVs, 11.2\,M frames.
+Drop identity (MAC, SSID, keys), epoch \& position (\texttt{frame.number}, \texttt{time\_relative}),
+\textbf{and hardware TSF clocks} ($|\rho|\!\ge\!0.90$ with time) $\Rightarrow$ \textbf{11 features}.};
+\node[det, right=0.32cm of s2] (d2) {Full-feature DecisionTree (E1); static selectors MI, RFE, RF and
+SHAP-only (E2--E3) at $k\in\{3,5,7\}$.};
+\node[det, right=0.32cm of s3] (d3) {SHAP TreeExplainer on each fold's training partition
+$\rightarrow \Phi^{(i)}(f)$; cross-fold rank consistency $\rightarrow \Psi(f)$;
+802.11 domain score $D(f)$ and extraction cost $C(f)$.};
+\node[det, right=0.32cm of s4] (d4) {$S^{(i)}(f)=\alpha\Phi^{(i)}(f)+\beta\Psi(f)+\gamma D(f)-\delta C(f)$\\
+one ranking per fold; $(\alpha,\beta,\gamma,\delta)=(0.4,0.3,0.2,0.1)$.};
+\node[hl, right=0.32cm of s5] (d5) {Mean score across folds $\rightarrow$ top-$k$ subset.
+Evaluated on: held-out detection; $10{\times}5$ repeated-CV stability
+(Wilcoxon + Holm, Nadeau--Bengio); \textbf{chronological within-recording split};
+ablation, sensitivity, random-constant control; latency \& cost.};
+\foreach \i in {1,...,5} \draw[lnk] (s\i.east) -- (d\i.west);
+
+% feedback: per-fold loop
+\draw[-{Stealth[length=3pt]}, black!45, dashed]
+  ($(s4.west)+(0,-0.15)$) -- ++(-0.25,0) |- node[pos=0.25, left, font=\sffamily\tiny, align=right]{$\times5$\\folds}
+  ($(s3.west)+(0,0.15)$);
+\end{tikzpicture}
+\end{document}

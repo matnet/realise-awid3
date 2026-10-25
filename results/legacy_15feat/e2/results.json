@@ -1,0 +1,590 @@
+{
+  "MI_k5": {
+    "method": "MI",
+    "k": 5,
+    "features": [
+      "frame.len",
+      "wlan_radio.duration",
+      "wlan.duration",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal"
+    ],
+    "accuracy": 0.9996132963747314,
+    "macro_f1": 0.9944212334895333,
+    "reduction_pct": 66.7,
+    "amortised_latency_us": 0.03663,
+    "single_latency_ms_mean": 0.07794,
+    "single_latency_ms_p95": 0.09871,
+    "model_size_mb": 0.0457,
+    "train_time_s": 28.8,
+    "cost_low": 2,
+    "cost_med": 2,
+    "cost_high": 1,
+    "per_class": {
+      "Flooding": {
+        "recall": 1.0,
+        "f1": 0.9971590909090909,
+        "fpr": 5.8443146507077916e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996702313091818,
+        "f1": 0.9829990271922917,
+        "fpr": 0.0003265988970211665
+      },
+      "Normal": {
+        "recall": 0.9996103643093708,
+        "f1": 0.9998026465349478,
+        "fpr": 0.00024367551282619292
+      },
+      "State": {
+        "recall": 0.9963636363636363,
+        "f1": 0.9977241693218024,
+        "fpr": 4.4521635065952125e-07
+      }
+    }
+  },
+  "MI_k10": {
+    "method": "MI",
+    "k": 10,
+    "features": [
+      "frame.len",
+      "wlan_radio.duration",
+      "wlan.duration",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal",
+      "wlan.fc.subtype",
+      "wlan_radio.signal_dbm",
+      "wlan_radio.data_rate",
+      "wlan_radio.end_tsf",
+      "wlan_radio.start_tsf"
+    ],
+    "accuracy": 0.9998482555394516,
+    "macro_f1": 0.9939829284260437,
+    "reduction_pct": 33.3,
+    "amortised_latency_us": 0.03521,
+    "single_latency_ms_mean": 0.07779,
+    "single_latency_ms_p95": 0.09871,
+    "model_size_mb": 0.0371,
+    "train_time_s": 47.8,
+    "cost_low": 3,
+    "cost_med": 4,
+    "cost_high": 3,
+    "per_class": {
+      "Flooding": {
+        "recall": 1.0,
+        "f1": 0.9985338206009147,
+        "fpr": 3.012069858441708e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996702313091818,
+        "f1": 0.9944699596963165,
+        "fpr": 0.00010287640635192177
+      },
+      "Normal": {
+        "recall": 0.9998487777564341,
+        "f1": 0.999922566680647,
+        "fpr": 0.00017721855478268576
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  },
+  "MI_k15": {
+    "method": "MI",
+    "k": 15,
+    "features": [
+      "frame.len",
+      "wlan_radio.duration",
+      "wlan.duration",
+      "radiotap.timestamp.ts",
+      "radiotap.dbm_antsignal",
+      "wlan.fc.subtype",
+      "wlan_radio.signal_dbm",
+      "wlan_radio.data_rate",
+      "wlan_radio.end_tsf",
+      "wlan_radio.start_tsf",
+      "wlan_radio.timestamp",
+      "radiotap.datarate",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.phy"
+    ],
+    "accuracy": 0.9998344605884926,
+    "macro_f1": 0.9938115432765176,
+    "reduction_pct": 0.0,
+    "amortised_latency_us": 0.04035,
+    "single_latency_ms_mean": 0.07747,
+    "single_latency_ms_p95": 0.09799,
+    "model_size_mb": 0.0369,
+    "train_time_s": 35.2,
+    "cost_low": 5,
+    "cost_med": 6,
+    "cost_high": 4,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9978786221979223,
+        "fpr": 4.3158015882149846e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996702313091818,
+        "f1": 0.9944466574501488,
+        "fpr": 0.00010332564830105679
+      },
+      "Normal": {
+        "recall": 0.9998351541308876,
+        "f1": 0.999915526731702,
+        "fpr": 0.00019937087413052148
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  },
+  "RFE_k5": {
+    "method": "RFE",
+    "k": 5,
+    "features": [
+      "wlan.fc.subtype",
+      "radiotap.timestamp.ts",
+      "wlan_radio.timestamp",
+      "wlan_radio.duration",
+      "radiotap.datarate"
+    ],
+    "accuracy": 0.9945598943395756,
+    "macro_f1": 0.9426521819145339,
+    "reduction_pct": 66.7,
+    "amortised_latency_us": 0.03546,
+    "single_latency_ms_mean": 0.07685,
+    "single_latency_ms_p95": 0.09727,
+    "model_size_mb": 0.1323,
+    "train_time_s": 17.9,
+    "cost_low": 1,
+    "cost_med": 2,
+    "cost_high": 2,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9954403647708183,
+        "fpr": 9.350903441132466e-05
+      },
+      "Impersonation": {
+        "recall": 0.996702313091817,
+        "f1": 0.7788617287586511,
+        "fpr": 0.0053657458404687925
+      },
+      "Normal": {
+        "recall": 0.9944815234119735,
+        "f1": 0.9972165522360363,
+        "fpr": 0.0016171193123920074
+      },
+      "State": {
+        "recall": 0.9981818181818182,
+        "f1": 0.9990900818926297,
+        "fpr": 0.0
+      }
+    }
+  },
+  "RFE_k10": {
+    "method": "RFE",
+    "k": 10,
+    "features": [
+      "wlan.fc.subtype",
+      "radiotap.timestamp.ts",
+      "wlan_radio.timestamp",
+      "wlan_radio.duration",
+      "radiotap.datarate",
+      "wlan_radio.end_tsf",
+      "wlan_radio.start_tsf",
+      "wlan_radio.phy",
+      "frame.len",
+      "wlan_radio.signal_dbm"
+    ],
+    "accuracy": 0.9996382162861411,
+    "macro_f1": 0.9950662884240811,
+    "reduction_pct": 33.3,
+    "amortised_latency_us": 0.03831,
+    "single_latency_ms_mean": 0.07811,
+    "single_latency_ms_p95": 0.09871,
+    "model_size_mb": 0.0633,
+    "train_time_s": 31.6,
+    "cost_low": 2,
+    "cost_med": 4,
+    "cost_high": 4,
+    "per_class": {
+      "Flooding": {
+        "recall": 1.0,
+        "f1": 0.9972680581357228,
+        "fpr": 5.619533317988261e-05
+      },
+      "Impersonation": {
+        "recall": 0.9995760116832336,
+        "f1": 0.9840916469551505,
+        "fpr": 0.000304136799564415
+      },
+      "Normal": {
+        "recall": 0.9996357950770575,
+        "f1": 0.9998153667128212,
+        "fpr": 0.00024367551282619292
+      },
+      "State": {
+        "recall": 0.9981818181818182,
+        "f1": 0.9990900818926297,
+        "fpr": 0.0
+      }
+    }
+  },
+  "RFE_k15": {
+    "method": "RFE",
+    "k": 15,
+    "features": [
+      "wlan.fc.subtype",
+      "radiotap.timestamp.ts",
+      "wlan_radio.timestamp",
+      "wlan_radio.duration",
+      "radiotap.datarate",
+      "wlan_radio.end_tsf",
+      "wlan_radio.start_tsf",
+      "wlan_radio.phy",
+      "frame.len",
+      "wlan_radio.signal_dbm",
+      "wlan_radio.data_rate",
+      "radiotap.dbm_antsignal",
+      "wlan.duration",
+      "frame.time_delta_displayed",
+      "frame.time_delta"
+    ],
+    "accuracy": 0.9998371305790008,
+    "macro_f1": 0.9938469048085274,
+    "reduction_pct": 0.0,
+    "amortised_latency_us": 0.04011,
+    "single_latency_ms_mean": 0.07784,
+    "single_latency_ms_p95": 0.098,
+    "model_size_mb": 0.0364,
+    "train_time_s": 34.9,
+    "cost_low": 5,
+    "cost_med": 6,
+    "cost_high": 4,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9978786221979223,
+        "fpr": 4.3158015882149846e-05
+      },
+      "Impersonation": {
+        "recall": 0.9997173411221557,
+        "f1": 0.9945867410306283,
+        "fpr": 0.00010107943855538165
+      },
+      "Normal": {
+        "recall": 0.9998374247351454,
+        "f1": 0.999916889279262,
+        "fpr": 0.00017721855478268576
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  },
+  "RF_k5": {
+    "method": "RF",
+    "k": 5,
+    "features": [
+      "frame.len",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts"
+    ],
+    "accuracy": 0.9998487005378696,
+    "macro_f1": 0.997749796367743,
+    "reduction_pct": 66.7,
+    "amortised_latency_us": 0.03688,
+    "single_latency_ms_mean": 0.07763,
+    "single_latency_ms_p95": 0.09799,
+    "model_size_mb": 0.0459,
+    "train_time_s": 16.0,
+    "cost_low": 2,
+    "cost_med": 2,
+    "cost_high": 1,
+    "per_class": {
+      "Flooding": {
+        "recall": 1.0,
+        "f1": 0.9953319954628741,
+        "fpr": 9.620641040395903e-05
+      },
+      "Impersonation": {
+        "recall": 0.9995760116832336,
+        "f1": 0.9971098944994008,
+        "fpr": 5.121358220139337e-05
+      },
+      "Normal": {
+        "recall": 0.9998510483606918,
+        "f1": 0.9999227939156156,
+        "fpr": 0.00026582783217402864
+      },
+      "State": {
+        "recall": 0.9972727272727273,
+        "f1": 0.9986345015930814,
+        "fpr": 0.0
+      }
+    }
+  },
+  "RF_k10": {
+    "method": "RF",
+    "k": 10,
+    "features": [
+      "frame.len",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan_radio.duration",
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "wlan_radio.timestamp",
+      "radiotap.datarate"
+    ],
+    "accuracy": 0.9998478105410336,
+    "macro_f1": 0.9939770460907975,
+    "reduction_pct": 33.3,
+    "amortised_latency_us": 0.03525,
+    "single_latency_ms_mean": 0.07781,
+    "single_latency_ms_p95": 0.09847,
+    "model_size_mb": 0.0364,
+    "train_time_s": 21.7,
+    "cost_low": 3,
+    "cost_med": 5,
+    "cost_high": 2,
+    "per_class": {
+      "Flooding": {
+        "recall": 1.0,
+        "f1": 0.9985338206009147,
+        "fpr": 3.012069858441708e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996702313091818,
+        "f1": 0.9944466574501488,
+        "fpr": 0.00010332564830105679
+      },
+      "Normal": {
+        "recall": 0.9998483236355825,
+        "f1": 0.9999223395858293,
+        "fpr": 0.00017721855478268576
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  },
+  "RF_k15": {
+    "method": "RF",
+    "k": 15,
+    "features": [
+      "frame.len",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "radiotap.dbm_antsignal",
+      "radiotap.timestamp.ts",
+      "wlan_radio.duration",
+      "wlan.fc.subtype",
+      "wlan_radio.data_rate",
+      "wlan_radio.timestamp",
+      "radiotap.datarate",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "wlan_radio.end_tsf",
+      "wlan_radio.start_tsf",
+      "wlan_radio.phy"
+    ],
+    "accuracy": 0.9998357955837467,
+    "macro_f1": 0.9938291268620714,
+    "reduction_pct": 0.0,
+    "amortised_latency_us": 0.04016,
+    "single_latency_ms_mean": 0.07732,
+    "single_latency_ms_p95": 0.09657,
+    "model_size_mb": 0.0369,
+    "train_time_s": 35.0,
+    "cost_low": 5,
+    "cost_med": 6,
+    "cost_high": 4,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9978786221979223,
+        "fpr": 4.3158015882149846e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996231214962077,
+        "f1": 0.9945163104611924,
+        "fpr": 0.00010152868050451668
+      },
+      "Normal": {
+        "recall": 0.9998369706142938,
+        "f1": 0.9999162080628735,
+        "fpr": 0.0002215231934783572
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  },
+  "SHAP_k5": {
+    "method": "SHAP",
+    "k": 5,
+    "features": [
+      "wlan_radio.data_rate",
+      "radiotap.timestamp.ts",
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.phy"
+    ],
+    "accuracy": 0.9997285509650014,
+    "macro_f1": 0.9958476690994551,
+    "reduction_pct": 66.7,
+    "amortised_latency_us": 0.03088,
+    "single_latency_ms_mean": 0.07697,
+    "single_latency_ms_p95": 0.09656,
+    "model_size_mb": 0.0582,
+    "train_time_s": 15.5,
+    "cost_low": 1,
+    "cost_med": 3,
+    "cost_high": 1,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9998246767477537,
+        "f1": 0.994766909423924,
+        "fpr": 0.00010609678904361836
+      },
+      "Impersonation": {
+        "recall": 0.9994817920572855,
+        "f1": 0.991494532199271,
+        "fpr": 0.00015858240804466543
+      },
+      "Normal": {
+        "recall": 0.9997320686975859,
+        "f1": 0.9998614752117839,
+        "fpr": 0.0004430463869567144
+      },
+      "State": {
+        "recall": 0.9954545454545455,
+        "f1": 0.9972677595628415,
+        "fpr": 4.4521635065952125e-07
+      }
+    }
+  },
+  "SHAP_k10": {
+    "method": "SHAP",
+    "k": 10,
+    "features": [
+      "wlan_radio.data_rate",
+      "radiotap.timestamp.ts",
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.phy",
+      "wlan_radio.end_tsf",
+      "wlan_radio.duration",
+      "wlan_radio.start_tsf",
+      "wlan.fc.subtype",
+      "wlan.duration"
+    ],
+    "accuracy": 0.9998762904397875,
+    "macro_f1": 0.9983729343703419,
+    "reduction_pct": 33.3,
+    "amortised_latency_us": 0.03576,
+    "single_latency_ms_mean": 0.07871,
+    "single_latency_ms_p95": 0.09966,
+    "model_size_mb": 0.038,
+    "train_time_s": 24.9,
+    "cost_low": 3,
+    "cost_med": 4,
+    "cost_high": 3,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9990147351827119,
+        "fpr": 1.978075727931868e-05
+      },
+      "Impersonation": {
+        "recall": 0.9997173411221557,
+        "f1": 0.9945401288810779,
+        "fpr": 0.0001019779224536517
+      },
+      "Normal": {
+        "recall": 0.9998769332492301,
+        "f1": 0.9999368734175778,
+        "fpr": 0.00015506623543485004
+      },
+      "State": {
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      }
+    }
+  },
+  "SHAP_k15": {
+    "method": "SHAP",
+    "k": 15,
+    "features": [
+      "wlan_radio.data_rate",
+      "radiotap.timestamp.ts",
+      "frame.len",
+      "radiotap.dbm_antsignal",
+      "wlan_radio.phy",
+      "wlan_radio.end_tsf",
+      "wlan_radio.duration",
+      "wlan_radio.start_tsf",
+      "wlan.fc.subtype",
+      "wlan.duration",
+      "wlan_radio.signal_dbm",
+      "wlan_radio.timestamp",
+      "frame.time_delta",
+      "frame.time_delta_displayed",
+      "radiotap.datarate"
+    ],
+    "accuracy": 0.9998362405821647,
+    "macro_f1": 0.9938350102886575,
+    "reduction_pct": 0.0,
+    "amortised_latency_us": 0.04061,
+    "single_latency_ms_mean": 0.07747,
+    "single_latency_ms_p95": 0.09775,
+    "model_size_mb": 0.0369,
+    "train_time_s": 35.6,
+    "cost_low": 5,
+    "cost_med": 6,
+    "cost_high": 4,
+    "per_class": {
+      "Flooding": {
+        "recall": 0.9999561691869384,
+        "f1": 0.9978786221979223,
+        "fpr": 4.3158015882149846e-05
+      },
+      "Impersonation": {
+        "recall": 0.9996231214962077,
+        "f1": 0.9945396170701413,
+        "fpr": 0.00010107943855538165
+      },
+      "Normal": {
+        "recall": 0.9998374247351454,
+        "f1": 0.9999164351602696,
+        "fpr": 0.0002215231934783572
+      },
+      "State": {
+        "recall": 0.9990909090909091,
+        "f1": 0.983005366726297,
+        "fpr": 1.6473004974402285e-05
+      }
+    }
+  }
+}

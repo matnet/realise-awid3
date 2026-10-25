@@ -1,0 +1,11 @@
+data/
+venv/
+logs/
+shap_cache*/
+__pycache__/
+*.joblib
+*.aux
+*.log
+figures/**/*.pdf
+figures/**/*.png
+!results/**
