@@ -2,8 +2,8 @@
 
 Code, configuration and result files for:
 
-1. **N. Baharudin, F. H. Mohd Ali.** *REALISE: Robust and Explainable Attribute Selection with Lightweight Integrated Stability Evaluation for Client-Side IEEE 802.11 Management-Frame Intrusion Detection.* (submitted to IEEE Access)
-2. **N. Baharudin, F. H. Mohd Ali.** *Do Client-Side IEEE 802.11 Intrusion Detectors Need Monitor Mode? An Observability-Constrained Evaluation on AWID3.* (in preparation)
+1. **N. Baharudin, F. H. Mohd Ali.** *REALISE: Explainability-Guided Feature Selection Under Leakage-Audited Chronological Evaluation for IEEE 802.11 Management-Frame Intrusion Detection.* (submitted to Pertanika Journal of Science & Technology)
+2. **N. Baharudin, F. H. Mohd Ali.** *Client-Side IEEE 802.11 Intrusion Detection Without Monitor Mode: An Observability-Constrained Evaluation on AWID3.* (in preparation)
 
 The AWID3 dataset itself is **not** redistributed here. See [Data](#data).
 
@@ -12,7 +12,7 @@ The AWID3 dataset itself is **not** redistributed here. See [Data](#data).
 ## Data
 
 - **AWID3**: E. Chatzoglou, G. Kambourakis, C. Kolias, "Empirical evaluation of attacks against IEEE 802.11 enterprise networks: The AWID3 dataset," *IEEE Access* 9, 2021. Official site: <https://icsdweb.aegean.gr/awid/> (registration required).
-- We downloaded the CSV release from a community mirror on Kaggle (`suumia/awid3-dataset`), using five management-frame recordings: `1.Deauth` (33 files), `2.Disas` (41), `3.(Re)Assoc` (37), `4.Rogue_AP` (40), `12.Evil_Twin` (76). That is 227 CSV files, 14.6 GB, and 11,235,995 labelled frames.
+- The CSV release was read from a public mirror for convenience; users should obtain AWID3 from the official site under its registration terms. Five management-frame recordings are used: `1.Deauth` (33 files), `2.Disas` (41), `3.(Re)Assoc` (37), `4.Rogue_AP` (40), `12.Evil_Twin` (76). That is 227 CSV files, 14.6 GB, and 11,235,995 labelled frames.
 - Labels are grouped into 4 classes: Normal; Flooding = Deauth + Disas; State = (Re)Assoc; Impersonation = RogueAP + Evil_Twin.
 
 ## Environment
